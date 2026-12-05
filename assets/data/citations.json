@@ -1,12 +1,12 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-12-05",
   "profile": "BxOb_T8AAAAJ",
-  "total": 367,
+  "total": 371,
   "papers": {
-    "topologyoptimizationviamachinelearninganddeeplearningareview": 303,
-    "deepjeb3ddeeplearningbasedsyntheticjetenginebracketdataset": 48,
+    "topologyoptimizationviamachinelearninganddeeplearningareview": 304,
+    "deepjeb3ddeeplearningbasedsyntheticjetenginebracketdataset": 50,
     "howtotradeoffaestheticsandperformanceingenerativedesign": 7,
-    "learningdesignpreferencesthroughdesignfeatureextractionandweightedensemble": 4,
+    "learningdesignpreferencesthroughdesignfeatureextractionandweightedensemble": 5,
     "performancecomparisonofdesignoptimizationanddeeplearningbasedinversedesign": 4,
     "deepgenerativedesign": 1
   }
