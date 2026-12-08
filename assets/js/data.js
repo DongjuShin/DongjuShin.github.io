@@ -2,12 +2,12 @@
 
 // Company logos shown next to each project (transparent SVG; NIA has no official SVG, so its transparent PNG).
 // Sources: Wikimedia Commons (Hyundai, Hyundai Mobis, BMW, Volkswagen, Kumho Tire) and the companies' own sites
-// (Donghee Industrial, KISTA, NIA). keep: logos that stay in colour in dark mode.
+// (Donghee Industrial, KISTA, NIA). keep: logos that stay in colour in dark mode; round: circular emblems drawn a bit smaller.
 window.ORG_LOGOS = {
   "Hyundai Motor Company": { src: "assets/img/logos/hyundai.svg" },
   "Hyundai Mobis": { src: "assets/img/logos/hyundai-mobis.svg" },
-  "BMW": { src: "assets/img/logos/bmw.svg", keep: true },
-  "Volkswagen": { src: "assets/img/logos/volkswagen.svg" },
+  "BMW": { src: "assets/img/logos/bmw.svg", keep: true, round: true },
+  "Volkswagen": { src: "assets/img/logos/volkswagen.svg", round: true },
   "Kumho Tire": { src: "assets/img/logos/kumho.svg" },
   "Donghee Industrial": { src: "assets/img/logos/donghee.svg" },
   "Korea Institute of Patent Strategy": { src: "assets/img/logos/kista.svg" },

@@ -91,7 +91,7 @@
   // ---------- projects ----------
   const logo = (org) => {
     const l = (window.ORG_LOGOS || {})[org];
-    return l ? `<img class="org-logo${l.keep ? " keep-color" : ""}" src="${l.src}" alt="" loading="lazy">` : "";
+    return l ? `<img class="org-logo${l.keep ? " keep-color" : ""}${l.round ? " round" : ""}" src="${l.src}" alt="" loading="lazy">` : "";
   };
   const years = $("#years");
   if (years) {
@@ -100,11 +100,12 @@
     const groups = [...new Set(P.map((p) => p.year))];
     years.innerHTML = groups.map((y) => `<div class="year reveal" data-year="${y}"><div class="year-no">${y}</div><div class="proj-list">${
       P.filter((p) => p.year === y).map((p) => `<article class="proj" data-pm="${!!p.pm}">
-        <div class="proj-org">${logo(p.org)}${esc(p.org)}</div><div class="proj-when">${p.when}</div>
+        <div class="proj-logo">${logo(p.org)}</div><div class="proj-body">
+        <div class="proj-org">${esc(p.org)}</div><div class="proj-when">${p.when}</div>
         <div class="proj-title">${esc(p.title)}${p.pm ? '<span class="pm">PM</span>' : ""}</div>
         ${p.desc ? `<p class="proj-desc">${esc(p.desc)}</p>` : ""}
         <div class="proj-tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-      </article>`).join("")}</div></div>`).join("");
+      </div></article>`).join("")}</div></div>`).join("");
     $$(".filter[data-filter]").forEach((b) => b.addEventListener("click", () => {
       $$(".filter[data-filter]").forEach((x) => x.classList.toggle("is-on", x === b));
       const pmOnly = b.dataset.filter === "pm";

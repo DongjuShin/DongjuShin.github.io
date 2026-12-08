@@ -38,7 +38,7 @@
 /* Dark mode only when the visitor picks it with the sun/moon button (default: light). */
 :root[data-theme="dark"] {
   --bg: #0e1319; --tint: #121922; --surface: #151d27; --ink: #e9edf1; --ink-2: #b4bec8;
-  --muted: #7f8b97; --line: #232d38; --accent: #6ee7c8; --accent-soft: #15302b;
+  --muted: #7f8b97; --line: #232d38; --accent: #4db6aa; --accent-soft: #14332f;  /* same teal hue as light (#0b7a6d), lightened for contrast */
   --mark: rgba(94, 234, 200, .28); --award: #f3c272; --award-soft: #33270f; --shadow: none;
   --nav-bg: #0e1319;
   color-scheme: dark;
@@ -170,10 +170,14 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .year[hidden], .proj[hidden] { display: none; }
 .year-no { font-size: 2.2rem; font-weight: 800; letter-spacing: -.04em; color: var(--ink); line-height: 1; position: sticky; top: 96px; align-self: start; }
 .proj-list { display: grid; gap: 4px; }
-.proj { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 16px 18px; border-radius: 12px; transition: background .2s; }
+.proj { display: flex; align-items: center; gap: 22px; padding: 16px 18px; border-radius: 12px; transition: background .2s; }
+.proj-body { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; }
+/* logo column: vertically centred on the org/title/tags block; narrow logos (BMW, VW) sit in the middle */
+.proj-logo { flex: none; width: 92px; height: 56px; display: flex; align-items: center; justify-content: center; }
 .proj:hover { background: var(--tint); }
-.proj-org { font-size: .8rem; font-weight: 700; color: var(--accent); display: flex; align-items: center; gap: 12px; }
-.org-logo { flex: none; width: 64px; height: 24px; object-fit: contain; object-position: left center; }
+.proj-org { font-size: .8rem; font-weight: 700; color: var(--accent); }
+.org-logo { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.org-logo.round { width: 44px; height: 44px; }
 :root[data-theme="dark"] .org-logo:not(.keep-color) { filter: brightness(0) invert(1); opacity: .85; }
 .proj-when { font-family: var(--mono); font-size: .74rem; color: var(--muted); text-align: right; white-space: nowrap; }
 .proj-title { grid-column: 1 / -1; font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; }
@@ -264,7 +268,7 @@ me, .me-key { background: linear-gradient(transparent 58%, var(--mark) 58%); col
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* Grid/flex children may shrink below their content width (prevents horizontal overflow on phones). */
-.hero-inner > *, .about > *, .background > *, .research > *, .recog > *, .year > *, .pub > *, .proj > *, .facts li > * { min-width: 0; }
+.hero-inner > *, .about > *, .background > *, .research > *, .recog > *, .year > *, .pub > *, .proj > *, .proj-body > *, .facts li > * { min-width: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
@@ -290,7 +294,9 @@ me, .me-key { background: linear-gradient(transparent 58%, var(--mark) 58%); col
   .sec-no { justify-self: start; margin: 0 0 14px; }
   .year { grid-template-columns: 1fr; gap: 8px; }
   .year-no { position: static; font-size: 1.8rem; }
-  .proj { padding: 14px 0; grid-template-columns: 1fr; }
+  .proj { padding: 14px 0; gap: 14px; }
+  .proj-body { grid-template-columns: 1fr; }
+  .proj-logo { width: 64px; height: 44px; }
   .proj-when { text-align: left; }
   .pub, .pub.no-fig { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
   .awards li { grid-template-columns: 1fr; gap: 2px; }
