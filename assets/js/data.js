@@ -1,5 +1,19 @@
 // Single source of truth for the site (synced with the Notion CV).
 
+// Company logos shown next to each project (transparent SVG; NIA has no official SVG, so its transparent PNG).
+// Sources: Wikimedia Commons (Hyundai, Hyundai Mobis, BMW, Volkswagen, Kumho Tire) and the companies' own sites
+// (Donghee Industrial, KISTA, NIA). keep: logos that stay in colour in dark mode.
+window.ORG_LOGOS = {
+  "Hyundai Motor Company": { src: "assets/img/logos/hyundai.svg" },
+  "Hyundai Mobis": { src: "assets/img/logos/hyundai-mobis.svg" },
+  "BMW": { src: "assets/img/logos/bmw.svg", keep: true },
+  "Volkswagen": { src: "assets/img/logos/volkswagen.svg" },
+  "Kumho Tire": { src: "assets/img/logos/kumho.svg" },
+  "Donghee Industrial": { src: "assets/img/logos/donghee.svg" },
+  "Korea Institute of Patent Strategy": { src: "assets/img/logos/kista.svg" },
+  "NIA": { src: "assets/img/logos/nia.png" },
+};
+
 window.PROJECTS = [
   { year: 2025, when: "2025.06 – 2026.03", org: "Kumho Tire", title: "Generative AI-based pattern performance prediction & optimization system", tags: ["Generative", "Prediction"] },
   { year: 2025, when: "2025.07 – 2026.02", org: "Hyundai Mobis", title: "AI-driven optimal design of a dual-channel electric air vent",

@@ -5,12 +5,20 @@
   const isSub = document.body.classList.contains("subpage");
   let io; // reveal observer, created lazily by observeReveal()
 
-  // ---------- nav (transparent over the dark hero, solid after it) ----------
-  const nav = $("#nav");
-  if (!isSub) {
-    const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > (window.innerWidth < 760 ? 40 : window.innerHeight * 0.6));
-    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
-  }
+  // ---------- theme: light by default, sun/moon button switches and remembers ----------
+  const root = document.documentElement, toggle = $("#themeToggle");
+  const syncToggle = () => {
+    const dark = root.dataset.theme === "dark";
+    toggle?.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    toggle?.setAttribute("aria-pressed", dark);
+  };
+  syncToggle();
+  toggle?.addEventListener("click", () => {
+    const dark = root.dataset.theme !== "dark";
+    if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) { /* storage blocked: still switches */ }
+    syncToggle();
+  });
   const burger = $("#navBurger"), links = $("#navLinks");
   burger.addEventListener("click", () => {
     const open = burger.getAttribute("aria-expanded") !== "true";
@@ -81,6 +89,10 @@
   }
 
   // ---------- projects ----------
+  const logo = (org) => {
+    const l = (window.ORG_LOGOS || {})[org];
+    return l ? `<img class="org-logo${l.keep ? " keep-color" : ""}" src="${l.src}" alt="" loading="lazy">` : "";
+  };
   const years = $("#years");
   if (years) {
     const P = window.PROJECTS;
@@ -88,7 +100,7 @@
     const groups = [...new Set(P.map((p) => p.year))];
     years.innerHTML = groups.map((y) => `<div class="year reveal" data-year="${y}"><div class="year-no">${y}</div><div class="proj-list">${
       P.filter((p) => p.year === y).map((p) => `<article class="proj" data-pm="${!!p.pm}">
-        <div class="proj-org">${esc(p.org)}</div><div class="proj-when">${p.when}</div>
+        <div class="proj-org">${logo(p.org)}${esc(p.org)}</div><div class="proj-when">${p.when}</div>
         <div class="proj-title">${esc(p.title)}${p.pm ? '<span class="pm">PM</span>' : ""}</div>
         ${p.desc ? `<p class="proj-desc">${esc(p.desc)}</p>` : ""}
         <div class="proj-tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>

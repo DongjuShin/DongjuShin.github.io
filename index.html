@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261104c">
+  <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208a">
 </head>
 <body>
   <header class="nav" id="nav">
@@ -27,6 +28,7 @@
         <a href="#recognition">Recognition</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     </div>
   </header>
 
@@ -104,8 +106,8 @@
             <ol class="rail">
               <li><time>2023.09 – Present</time><b>Ph.D. Candidate, CCS Graduate School of Mobility</b><span>KAIST · Advisor: Prof. Namwoo Kang</span></li>
               <li><time>2021.09 – 2023.08</time><b>M.S., CCS Graduate School of Mobility</b><span>KAIST · Advisor: Prof. Namwoo Kang</span></li>
-              <li><time>2018.03 – 2021.08</time><b>B.S., Mechanical Systems Engineering</b><span>Sookmyung Women’s University</span></li>
               <li><time>2018.07 – 2018.08</time><b>Exchange Program</b><span>University of Toronto</span></li>
+              <li><time>2018.03 – 2021.08</time><b>B.S., Mechanical Systems Engineering</b><span>Sookmyung Women’s University</span></li>
               <li><time>2014.01 – 2014.12</time><b>High School Exchange Student</b><span>Pima High School, High School Exchange Student Program</span></li>
             </ol>
           </div>
@@ -245,8 +247,8 @@
     <p class="lb-cap"></p>
   </dialog>
 
-  <script src="assets/js/data.js?v=20261104c"></script>
-  <script src="assets/js/visuals.js?v=20261104c"></script>
-  <script src="assets/js/main.js?v=20261104c"></script>
+  <script src="assets/js/data.js?v=20261208a"></script>
+  <script src="assets/js/visuals.js?v=20261208a"></script>
+  <script src="assets/js/main.js?v=20261208a"></script>
 </body>
 </html>
