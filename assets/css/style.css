@@ -38,8 +38,10 @@
 /* Dark mode only when the visitor picks it with the sun/moon button (default: light). */
 :root[data-theme="dark"] {
   --bg: #0e1319; --tint: #121922; --surface: #151d27; --ink: #e9edf1; --ink-2: #b4bec8;
-  --muted: #7f8b97; --line: #232d38; --accent: #4db6aa; --accent-soft: #14332f;  /* same teal hue as light (#0b7a6d), lightened for contrast */
-  --mark: rgba(94, 234, 200, .28); --award: #f3c272; --award-soft: #33270f; --shadow: none;
+  --muted: #7f8b97; --line: #232d38;
+  /* cool indigo/lavender like the light hero (#3f4ba8, #8a95e6), lightened for contrast on dark */
+  --accent: #9aa4f2; --accent-soft: #1f2442;
+  --mark: rgba(154, 164, 242, .28); --award: #f3c272; --award-soft: #33270f; --shadow: none;
   --nav-bg: #0e1319;
   color-scheme: dark;
 }
