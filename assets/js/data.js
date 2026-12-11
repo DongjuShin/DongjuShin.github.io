@@ -1,36 +1,29 @@
 // Single source of truth for the site (synced with the Notion CV).
 
 // Company logos shown next to each project (transparent SVG; NIA has no official SVG, so its transparent PNG).
-// Sources: Wikimedia Commons (Hyundai, Hyundai Mobis, BMW, Volkswagen, Kumho Tire) and the companies' own sites
-// (Donghee Industrial, KISTA, NIA). keep: logos that stay in colour in dark mode; round: circular emblems drawn a bit smaller.
+// Sources: Wikimedia Commons (Hyundai) and NIA's own site. Projects from 2023 on are listed without company names or logos.
 window.ORG_LOGOS = {
   "Hyundai Motor Company": { src: "assets/img/logos/hyundai.svg" },
-  "Hyundai Mobis": { src: "assets/img/logos/hyundai-mobis.svg" },
-  "BMW": { src: "assets/img/logos/bmw.svg", keep: true, round: true },
-  "Volkswagen": { src: "assets/img/logos/volkswagen.svg", round: true },
-  "Kumho Tire": { src: "assets/img/logos/kumho.svg" },
-  "Donghee Industrial": { src: "assets/img/logos/donghee.svg" },
-  "Korea Institute of Patent Strategy": { src: "assets/img/logos/kista.svg" },
   "NIA": { src: "assets/img/logos/nia.png" },
 };
 
 window.PROJECTS = [
-  { year: 2025, when: "2025.06 – 2026.03", org: "Kumho Tire", title: "Generative AI-based pattern performance prediction & optimization system", tags: ["Generative", "Prediction"] },
-  { year: 2025, when: "2025.07 – 2026.02", org: "Hyundai Mobis", title: "AI-driven optimal design of a dual-channel electric air vent",
+  { year: 2025, when: "2025.06 – 2026.03", title: "Generative AI-based pattern performance prediction & optimization system", tags: ["Generative", "Prediction"] },
+  { year: 2025, when: "2025.07 – 2026.02", title: "AI-driven optimal design of a dual-channel electric air vent",
     desc: "Conditional generative model and performance predictor for air-vent geometry, packaged as a design-optimization tool.", tags: ["Generative", "Optimization"] },
-  { year: 2025, when: "2025.09 – 2026.03", org: "Korea Institute of Patent Strategy", pm: true, title: "IP-R&D strategy for AI-based generative design & performance prediction",
+  { year: 2025, when: "2025.09 – 2026.03", pm: true, title: "IP-R&D strategy for AI-based generative design & performance prediction",
     desc: "Prior-art landscape of generative-design and prediction patents; IP-R&D strategy for Narnia Labs.", tags: ["IP"] },
-  { year: 2025, when: "2025.02 – 2025.07", org: "BMW", pm: true, title: "AI model PoC across four vehicle crash datasets",
+  { year: 2025, when: "2025.02 – 2025.07", pm: true, title: "AI model PoC across four vehicle crash datasets",
     desc: "Mesh-based result segmentation, video-based contact detection with time-frame segmentation, and crash-signal time-series prediction, delivered as low-code software.", tags: ["Prediction", "Crash"] },
-  { year: 2024, when: "2024.12 – 2025.04", org: "Hyundai Mobis", title: "Lamp thermal-resistance prediction from 3D simulation data",
+  { year: 2024, when: "2024.12 – 2025.04", title: "Lamp thermal-resistance prediction from 3D simulation data",
     desc: "3D deep-learning surrogate that replaces lamp thermal analysis directly from CAD geometry.", tags: ["Prediction", "3D"] },
-  { year: 2024, when: "2024.07 – 2025.02", org: "Donghee Industrial", pm: true, title: "Generative design of battery-pack-case-to-body joint cross-sections",
+  { year: 2024, when: "2024.07 – 2025.02", pm: true, title: "Generative design of battery-pack-case-to-body joint cross-sections",
     desc: "Cross-section generator, 1D time-series and 3D field predictors, Monte-Carlo optimization and automatic CAD extrusion. KSME Best Paper Award.", tags: ["Generative", "Prediction"] },
-  { year: 2024, when: "2024.05 – 2024.08", org: "Volkswagen", title: "Car hood design generation & evaluation on CarHoods10k",
+  { year: 2024, when: "2024.05 – 2024.08", title: "Car hood design generation & evaluation on CarHoods10k",
     desc: "Diffusion-based depth-map generator paired with a CNN evaluator for stress, displacement and mass.", tags: ["Generative", "Diffusion"] },
-  { year: 2024, when: "2024.02 – 2024.08", org: "Hyundai Motor Company", pm: true, title: "Predicting and improving EV interior space value with AI",
+  { year: 2024, when: "2024.02 – 2024.08", pm: true, title: "Predicting and improving EV interior space value with AI",
     desc: "Preference models for interior technologies across driving scenarios, with sensitivity analysis software.", tags: ["Preference"] },
-  { year: 2024, when: "2024.01 – 2024.06", org: "Hyundai Motor Company", pm: true, title: "Generative design of high-stiffness rib patterns for cast parts",
+  { year: 2024, when: "2024.01 – 2024.06", pm: true, title: "Generative design of high-stiffness rib patterns for cast parts",
     desc: "Topology-optimization data generation, rib generator and stiffness predictor, Pareto-based recommendation and 2D→3D CAD.", tags: ["Generative", "Topology"] },
   { year: 2022, when: "2022.07 – 2023.06", org: "Hyundai Motor Company", title: "GNN-based performance prediction from 3D shape data", tags: ["Prediction", "GNN"] },
   { year: 2022, when: "2022.06 – 2023.01", org: "NIA", title: "AI training dataset construction: 3D asset–image pairs", tags: ["Data"] },

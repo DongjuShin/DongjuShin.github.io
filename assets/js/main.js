@@ -101,7 +101,7 @@
     years.innerHTML = groups.map((y) => `<div class="year reveal" data-year="${y}"><div class="year-no">${y}</div><div class="proj-list">${
       P.filter((p) => p.year === y).map((p) => `<article class="proj" data-pm="${!!p.pm}">
         <div class="proj-logo">${logo(p.org)}</div><div class="proj-body">
-        <div class="proj-org">${esc(p.org)}</div><div class="proj-when">${p.when}</div>
+        ${p.org ? `<div class="proj-org">${esc(p.org)}</div>` : ""}<div class="proj-when">${p.when}</div>
         <div class="proj-title">${esc(p.title)}${p.pm ? '<span class="pm">PM</span>' : ""}</div>
         ${p.desc ? `<p class="proj-desc">${esc(p.desc)}</p>` : ""}
         <div class="proj-tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
